@@ -1,0 +1,46 @@
+# Publishes the version waiting on the "next" branch as a release.
+# StreamX looks at the newest release here to find updates.
+name: Publish StreamX update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the waiting version
+        uses: actions/checkout@v4
+        with:
+          ref: next
+          persist-credentials: false
+      - name: Join the installer and check it
+        run: |
+          set -euo pipefail
+          cat StreamX-Setup.exe.part-* > StreamX-Setup.exe
+          want=$(awk '/^sha512:/{print $2}' latest.yml)
+          have=$(openssl dgst -sha512 -binary StreamX-Setup.exe | base64 -w0)
+          [ -n "$want" ] && [ "$want" = "$have" ] || { echo "::error::The installer does not match latest.yml"; exit 1; }
+          version=$(awk '/^version:/{print $2}' latest.yml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          files=(StreamX-Setup.exe StreamX-Setup.exe.blockmap latest.yml)
+          if names=$(gh release view "v$VERSION" --json assets --jq '.assets[].name' 2>/dev/null); then
+            if grep -qx latest.yml <<< "$names"; then
+              echo "::error::Version $VERSION is already published"; exit 1
+            fi
+            # The release was made without all its files. latest.yml goes last, because StreamX reads it first.
+            for f in "${files[@]}"; do gh release upload "v$VERSION" "$f" --clobber; done
+            gh release edit "v$VERSION" --draft=false --latest --title "StreamX $VERSION" --notes-file notes.md
+          else
+            gh release create "v$VERSION" --target "${{ github.event.repository.default_branch }}" --latest \
+              --title "StreamX $VERSION" --notes-file notes.md "${files[@]}"
+          fi
