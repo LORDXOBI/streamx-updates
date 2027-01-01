@@ -1,7 +1,7 @@
 # Publishes the version waiting on the "next" branch as a release.
 # StreamX looks at the newest release here to find updates.
 name: Publish StreamX update
-run-name: Publish StreamX 2.20.0
+run-name: Publish StreamX 2.21.0
 on:
   workflow_dispatch:
 permissions:
