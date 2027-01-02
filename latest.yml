@@ -1,0 +1,18 @@
+version: 2.24.0
+files:
+  - url: StreamX-Setup.exe
+    sha512: UufiJLCrbEgVtFGz2kpjz8U7mhhBMaMFgafhjQYabPMeDlrEedN6sGEtX8lzD4TGqXea9CyRzsGWaB0GZYUX8g==
+    size: 123469265
+path: StreamX-Setup.exe
+sha512: UufiJLCrbEgVtFGz2kpjz8U7mhhBMaMFgafhjQYabPMeDlrEedN6sGEtX8lzD4TGqXea9CyRzsGWaB0GZYUX8g==
+releaseNotes: |
+  # StreamX 2.24.0
+  Alerts of their own for every site, TikTok share alerts, and an end to echoing alert sounds.
+
+  🔔 **Alerts for each site.** TikTok, Twitch, Kick and YouTube now have their own alerts under **Stream > Alerts**. Pick a site, then choose which alerts show, the sound of each one and how long it stays. Each site also has its own OBS link, so you can give it its own spot on your screen. The link you use now still shows them all.
+  🔁 **TikTok share alerts.** When someone shares your LIVE it pops up, with its own sound. One person's shares show at most once every 5 minutes.
+  🔊 **No more echo.** One switch at the top of **Stream > Alerts** says where alert sounds play from: **StreamX** or **OBS**, never both. With StreamX, viewers hear them if OBS records your PC's sound. With OBS, they come through your alerts link.
+  🙈 **Hide your viewer numbers.** Click a site at the top of StreamX and its viewer number disappears. Click it again and it is back. Click the total to hide or show all of them. Your OBS links stay the same.
+
+  **After this update:** if you had **Play them in StreamX too** on, the switch starts on StreamX. Check that it is on the side you want, and refresh your alerts source in OBS once. Your sounds and other alert settings carry over to every site.
+releaseDate: '2027-01-02T19:09:27.466Z'

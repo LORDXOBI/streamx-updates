@@ -1,0 +1,1 @@
+StreamX 2.24.0: TikTok, Twitch, Kick and YouTube each have their own alerts and OBS link, TikTok shares now pop up, one switch for alert sounds (StreamX or OBS) ends the echo, and a click hides a site's viewer number. After updating, check that switch under Stream > Alerts and refresh your alerts source in OBS once.
